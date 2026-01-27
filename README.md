@@ -1,76 +1,46 @@
-# 🛡️ PhishGuard - URL Phishing Detection System
+# 🛡️ PhishGuard Pro - Advanced Phishing Detection System
 
-A modern, real-time URL phishing detection system built with **React** frontend and **FastAPI** backend.
----
+PhishGuard Pro is a modern, AI-powered cybersecurity solution designed to protect users from phishing attacks via malicious URLs and emails. It features a clean, professional React dashboard and a robust FastAPI backend.
 
-## ✨ Features
+## 🚀 Features
 
-- 🔍 **Real-time URL Analysis** - Instant phishing detection with risk scoring
-- 📊 **Live Dashboard** - Track total scans, phishing detected, and safe URLs
-- 🎯 **Risk Score (0-100)** - Visual progress bar showing threat level
-- 📝 **Detailed Reasons** - Clear explanations for each detection
-- 🌐 **Modern UI** - Glassmorphism design with smooth animations
-- 📱 **Responsive** - Works on desktop and mobile devices
+- **Advanced URL Scanner**: Detects brand impersonation (e.g., `paypa1`), suspicious TLDs (`.tk`, `.xyz`), and random/fake domain patterns using regex and entropy checks.
+- **AI Email Auditor**: Analyzes email content for frightening language, sensitive data requests (passwords/bank details), and generic scam patterns.
+- **Admin Security Overview**: A dedicated dashboard for administrators to monitor real-time network scans, threat levels, and blocked interaction stats.
+- **Premium UI/UX**: Built with a "subtle" light-mode aesthetic using Tailwind CSS and Framer Motion for smooth, professional interactions.
+- **MongoDB Integration**: Stores scan history, threat intel, and user accounts securely.
 
----
+## 🛠️ Technology Stack
 
-## 🚀 Tech Stack
+- **Frontend**: React (Vite), Tailwind CSS, Lucide React, Framer Motion.
+- **Backend**: Python, FastAPI, MongoDB Atlas.
+- **Analysis Engine**: Regular Expressions (Regex), Heuristic Rules, Hybrid Risk Scoring.
 
-| Layer | Technology |
-|-------|------------|
-| Frontend | React 19, Vite, Tailwind CSS v4 |
-| Backend | Python, FastAPI, Uvicorn |
-| Icons | Lucide React |
-| Animations | Framer Motion |
+## 📦 Installation & Setup
 
----
-
-## 📁 Project Structure
-
-```
-phishing-detector/
-├── frontend/                 # React Frontend
-├── src/                      # Python Backend
-├── model/                    # ML Models (.pkl)
-├── extension/                # Chrome Extension (V3)
-└── README.md
-```
-
----
-
-## 🔧 Installation & Setup
-
-### Prerequisites
-- Node.js 20.19+ or 22.12+
-- Python 3.8+
-
-### Backend Setup
+### 1. Backend Setup
 ```bash
-python -m uvicorn src.api_fastapi:app --reload --port 8080
+cd phishing-detector-main/src
+pip install -r ../requirements.txt
+python -m uvicorn api_fastapi:app --reload --port 8080
 ```
 
-### Frontend Setup
+### 2. Frontend Setup
 ```bash
-cd frontend && npm install && npm run dev
+cd phishing-detector-main/frontend
+npm install
+npm run dev
 ```
 
----
+## 🔐 Credentials
+- **Admin Email**: `admin@phishguard.com`
+- **Password**: `admin123`
+*(Admins have exclusive access to the Security Dashboard, while Users handle link scanning).*
 
-## 🔒 Advanced Features
-- **Hybrid Intelligence**: Combines ML (Random Forest) with rule-based heuristics for accurate email and URL detection.
-- **Automatic Blocking**: Chrome extension automatically blocks high-risk URLs (Score ≥ 70) and replaces the page with a warning.
-- **Persistence**: All scans (URL, Email, and Blocked list) are stored in MongoDB Atlas.
-
----
-
-## 🛣️ Roadmap
-- [x] MongoDB Atlas Integration
-- [x] Hybrid Email Phishing Detection
-- [x] Chrome Extension (Manifest V3) with Auto-Blocking
-- [ ] Multi-language Support
-- [ ] Advanced AI Explainability (SHAP/LIME)
+## 🛡️ Detection Logic (Senior Cybersecurity Standards)
+- **Brand Mimicry**: Detects character swaps like `0` for `o`, `1` for `l`.
+- **TLD Risk**: Flags `.tk`, `.ml`, `.ga`, `.xyz`.
+- **Threshold**: Any link with a risk score ≥ 30 is classified as **Phishing**.
 
 ---
-## 👤 Author
-**road2tec**
-GitHub: [@road2tec](https://github.com/road2tec)
+*Created for the Road2Tech Project 8.*

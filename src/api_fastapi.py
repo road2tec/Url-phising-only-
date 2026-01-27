@@ -76,14 +76,15 @@ class UserLogin(BaseModel):
     email: str
     password: str
 
-# Load model (Optional for this specific scope, keeping existing logic)
-model_path = "models/rf_model.pkl"
+# Load model
+model_path = os.path.join(os.path.dirname(__file__), "..", "model", "phishing_detector.pkl")
 if not os.path.exists(model_path):
-    # print(f"Warning: Model file not found at {model_path}")
+    print(f"⚠️ Warning: Model file not found at {model_path}")
     model = None
 else:
     with open(model_path, "rb") as f:
         model = pickle.load(f)
+
 
 import re
 
