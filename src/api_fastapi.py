@@ -365,13 +365,25 @@ def get_dashboard_stats():
                 "time": scan["timestamp"].strftime("%H:%M:%S") if isinstance(scan.get("timestamp"), datetime) else "N/A"
             })
         
+        # --- Blocked Stats ---
+        recent_blocked = []
+        if blocked_urls_collection is not None:
+            blocked_cursor = blocked_urls_collection.find().sort("timestamp", -1).limit(10)
+            for b in blocked_cursor:
+                recent_blocked.append({
+                    "url": b["url"],
+                    "risk_score": b.get("risk_score", 100),
+                    "time": b["timestamp"].strftime("%H:%M:%S") if isinstance(b.get("timestamp"), datetime) else "N/A"
+                })
+        
         return {
             "url_stats": {
                 "total_scans": total_scans,
                 "phishing_detected": phishing_detected,
                 "safe_detected": safe_detected,
                 "blocked_count": blocked_count,
-                "recent_scans": recent_scans
+                "recent_scans": recent_scans,
+                "recent_blocked": recent_blocked
             },
             "email_stats": {
                 "total_scans": email_total,
@@ -380,6 +392,7 @@ def get_dashboard_stats():
                 "recent_scans": recent_emails
             }
         }
+
     except Exception as e:
         print(f"Error fetching dashboard stats: {e}")
         return {
