@@ -21,31 +21,32 @@ const Landing = () => {
             <div className="absolute top-0 inset-x-0 h-[800px] bg-gradient-to-b from-blue-50/50 to-transparent pointer-events-none -z-10" />
 
             {/* Sticky Navbar */}
-            <nav className="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100/50">
+            <nav className="fixed top-0 inset-x-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
                 <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20">
+                        <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
                             <ShieldCheck className="text-white" size={20} />
                         </div>
-                        <span className="text-lg font-bold text-slate-900 tracking-tight">PhishGuard</span>
+                        <span className="text-lg font-bold text-white tracking-tight">PhishGuard</span>
                     </div>
 
                     <div className="hidden md:flex items-center gap-8">
-                        <button onClick={() => scrollToSection('how-it-works')} className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">How It Works</button>
-                        <button onClick={() => scrollToSection('about')} className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">About Mission</button>
-                        <button onClick={() => scrollToSection('features')} className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">Features</button>
+                        <button onClick={() => scrollToSection('how-it-works')} className="text-sm font-bold text-slate-300 hover:text-white transition-colors">How It Works</button>
+                        <button onClick={() => scrollToSection('about')} className="text-sm font-bold text-slate-300 hover:text-white transition-colors">About Mission</button>
+                        <button onClick={() => scrollToSection('features')} className="text-sm font-bold text-slate-300 hover:text-white transition-colors">Features</button>
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <Link to="/login" className="hidden sm:block text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">
+                        <Link to="/login" className="hidden sm:block text-sm font-bold text-slate-300 hover:text-white transition-colors">
                             Sign In
                         </Link>
-                        <Link to="/register" className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-slate-900/10">
+                        <Link to="/register" className="px-6 py-2.5 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-white/10">
                             Get Started
                         </Link>
                     </div>
                 </div>
             </nav>
+
 
             {/* Hero Section */}
             <section className="pt-40 pb-32 px-6">
