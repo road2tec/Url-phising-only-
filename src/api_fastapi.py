@@ -107,32 +107,60 @@ def analyze_url_features(url):
         risk_score = 0
         reasons = []
 
-        # 2. Strong Brand Mimic Detection (Regex-based substitutions)
-        # Patterns for common brands with character substitutions
+        # --- New: Fundamental Validation ---
+        # 1. Missing Dot (Crucial for road2tech_in case)
+        if '.' not in domain:
+            risk_score += 85
+            reasons.append("Invalid URL structure (Missing TLD separator '.')")
+        
+        # 2. Underscore in domain (Standard DNS doesn't allow _ in hostnames)
+        if '_' in domain:
+            risk_score += 40
+            reasons.append("Suspicious characters detected in domain ('_')")
+
+        # 3. Gibberish/Entropy Check (Re-introducing for fake-looking names)
+        import math
+        def get_entropy(text):
+            if not text or len(text) < 5: return 0
+            entropy = 0
+            for x in set(text):
+                p_x = text.count(x)/len(text)
+                entropy += - p_x * math.log(p_x, 2)
+            return entropy
+
+        # Check entropy of the main part of domain
+        parts_dot = domain.split('.')
+        main_part = parts_dot[0] if parts_dot else domain
+        
+        if get_entropy(main_part) > 3.8 and len(main_part) > 10:
+            risk_score += 30
+            reasons.append("Website name looks randomly generated (Gibberish)")
+
+        # --- Existing Senior Security Logic ---
+        # 2. Strong Brand Mimic Detection
         brand_impersonation_patterns = [
             r"paypa[1l|i]", r"g[0o]{2}gle", r"amaz[0o]n", 
             r"faceb[0o]{2}k", r"micr[0o]s[0o]ft", r"netfl[1i|l]x", 
-            r"app[1l|i]e", r"binanc[e3]", r"c[0o]inbase"
+            r"app[1l|i]e", r"binanc[e3]", r"c[0o]inbase", r"r[0o]ad2tech"
         ]
         
         is_mimic = False
         for pattern in brand_impersonation_patterns:
             if re.search(pattern, domain):
-                # We check if it's NOT the actual legitimate domain first
-                legit_brands = ['paypal.com', 'google.com', 'amazon.com', 'facebook.com', 'microsoft.com', 'netflix.com', 'apple.com', 'binance.com', 'coinbase.com']
+                legit_brands = ['paypal.com', 'google.com', 'amazon.com', 'facebook.com', 'microsoft.com', 'netflix.com', 'apple.com', 'binance.com', 'coinbase.com', 'road2tech.in']
                 if not any(domain == lb or domain.endswith('.' + lb) for lb in legit_brands):
                     is_mimic = True
                     break
         
         if is_mimic:
-            risk_score += 40
+            risk_score += 50
             reasons.append("Brand impersonation detected (suspicious character substitution)")
 
         # 3. Suspicious TLD Detection
-        suspicious_tlds = ['.tk', '.ml', '.ga', '.cf', '.xyz', '.top', '.click']
+        suspicious_tlds = ['.tk', '.ml', '.ga', '.cf', '.xyz', '.top', '.click', '.info', '.biz']
         for tld in suspicious_tlds:
             if domain.endswith(tld):
-                risk_score += 35
+                risk_score += 40
                 reasons.append(f"Suspicious top-level domain detected ({tld})")
                 break
 
@@ -141,17 +169,17 @@ def analyze_url_features(url):
             risk_score += 25
             reasons.append("Multiple hyphens detected in domain (potential phishing pattern)")
             
-        if len(domain) > 30:
+        if len(domain) > 35:
             risk_score += 15
             reasons.append("Unusually long domain name")
 
         # 5. IP Address Detection (IPv4)
         ip_pattern = r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$"
         if re.match(ip_pattern, domain):
-            risk_score += 30
-            reasons.append("IP-based URL detected (instead of a verified brand name)")
+            risk_score += 60
+            reasons.append("IP-based URL detected (often used to hide real identity)")
 
-        # 6. Debug Logging (Internal Terminal)
+        # 6. Debug Logging
         print("-" * 30)
         print(f"[DEBUG] Analyzing: {url}")
         print(f"[DEBUG] Normalized Domain: {domain}")
@@ -163,6 +191,7 @@ def analyze_url_features(url):
         risk_score = min(risk_score, 100)
         
         return risk_score, reasons
+
 
     except Exception as e:
         print(f"Error in url analysis: {e}")
