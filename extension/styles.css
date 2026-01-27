@@ -1,0 +1,88 @@
+body {
+    width: 320px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    margin: 0;
+}
+
+.card {
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 18px;
+    margin: 0;
+    color: #fff;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #10b981;
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(to right, #10b981, #3b82f6);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.result-box {
+    margin-top: 15px;
+    background: rgba(30, 41, 59, 0.5);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    border: 1px solid #334155;
+    min-height: 40px;
+}
+
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+}
