@@ -8,36 +8,26 @@ import Dashboard from './pages/Dashboard';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import History from './pages/History';
 
-const ProtectedRoute = ({ children, adminOnly = false, userOnly = false }) => {
+const ProtectedRoute = ({ children, allowedRole }) => {
     const { user, isLoading } = useAuth();
-
     if (isLoading) return <div className="min-h-screen bg-slate-50" />;
-
     if (!user) return <Navigate to="/landing" />;
 
-    // If Admin tries to access User-only content
-    if (userOnly && user.role === 'admin') {
-        return <Navigate to="/dashboard" />;
+    // Role-based Access Control
+    if (allowedRole && user.role !== allowedRole) {
+        return user.role === 'admin' ? <Navigate to="/dashboard" /> : <Navigate to="/" />;
     }
-
-    // If User tries to access Admin-only content
-    if (adminOnly && user.role !== 'admin') {
-        return <Navigate to="/" />;
-    }
-
     return children;
 };
 
 const PublicRoute = ({ children }) => {
     const { user, isLoading } = useAuth();
-
     if (isLoading) return <div className="min-h-screen bg-slate-50" />;
-
     if (user) {
         return user.role === 'admin' ? <Navigate to="/dashboard" /> : <Navigate to="/" />;
     }
-
     return children;
 };
 
@@ -54,29 +44,24 @@ function AppContent() {
                     <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
                     <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
 
-                    {/* User Protected Routes - Admins cannot analyze */}
+                    {/* User Protected Routes */}
                     <Route path="/" element={
-                        <ProtectedRoute userOnly={true}>
-                            <Home />
-                        </ProtectedRoute>
+                        <ProtectedRoute allowedRole="user"><Home /></ProtectedRoute>
                     } />
                     <Route path="/email-analysis" element={
-                        <ProtectedRoute userOnly={true}>
-                            <EmailAnalysis />
-                        </ProtectedRoute>
+                        <ProtectedRoute allowedRole="user"><EmailAnalysis /></ProtectedRoute>
+                    } />
+                    <Route path="/history" element={
+                        <ProtectedRoute allowedRole="user"><History /></ProtectedRoute>
                     } />
 
-                    {/* Admin Private Routes - Only for Admins */}
+                    {/* Admin Protected Route */}
                     <Route path="/dashboard" element={
-                        <ProtectedRoute adminOnly={true}>
-                            <Dashboard />
-                        </ProtectedRoute>
+                        <ProtectedRoute allowedRole="admin"><Dashboard /></ProtectedRoute>
                     } />
 
-                    {/* Catch all */}
-                    <Route path="*" element={
-                        user?.role === 'admin' ? <Navigate to="/dashboard" /> : <Navigate to="/" />
-                    } />
+                    {/* Default Redirect */}
+                    <Route path="*" element={<Navigate to="/landing" />} />
                 </Routes>
             </div>
         </Router>

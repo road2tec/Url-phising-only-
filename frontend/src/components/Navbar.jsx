@@ -1,9 +1,10 @@
+```javascript
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
     ShieldCheck, Search,
-    Mail, LogOut, Layout
+    Mail, LogOut, Layout, Clock
 } from 'lucide-react';
 
 const Navbar = () => {
@@ -38,32 +39,46 @@ const Navbar = () => {
                             <>
                                 <Link
                                     to="/"
-                                    className={`px-5 py-2.5 rounded-xl transition-all text-sm font-semibold flex items-center gap-2 ${isActive('/')
-                                        ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200/50'
-                                        : 'text-slate-500 hover:text-slate-900'
-                                        }`}
+                                    className={`px - 5 py - 2.5 rounded - xl transition - all text - sm font - semibold flex items - center gap - 2 ${
+    isActive('/')
+    ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200/50'
+    : 'text-slate-500 hover:text-slate-900'
+} `}
                                 >
                                     <Search size={16} />
                                     <span className="hidden sm:inline">Check Links</span>
                                 </Link>
                                 <Link
                                     to="/email-analysis"
-                                    className={`px-5 py-2.5 rounded-xl transition-all text-sm font-semibold flex items-center gap-2 ${isActive('/email-analysis')
-                                        ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200/50'
-                                        : 'text-slate-500 hover:text-slate-900'
-                                        }`}
+                                    className={`px - 5 py - 2.5 rounded - xl transition - all text - sm font - semibold flex items - center gap - 2 ${
+    isActive('/email-analysis')
+    ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200/50'
+    : 'text-slate-500 hover:text-slate-900'
+} `}
                                 >
                                     <Mail size={16} />
                                     <span className="hidden sm:inline">Scan Email</span>
+                                </Link>
+                                <Link
+                                    to="/history"
+                                    className={`px - 5 py - 2.5 rounded - xl transition - all text - sm font - semibold flex items - center gap - 2 ${
+    isActive('/history')
+    ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200/50'
+    : 'text-slate-500 hover:text-slate-900'
+} `}
+                                >
+                                    <Clock size={16} />
+                                    <span className="hidden sm:inline">Activity Log</span>
                                 </Link>
                             </>
                         ) : (
                             <Link
                                 to="/dashboard"
-                                className={`px-5 py-2.5 rounded-xl transition-all text-sm font-semibold flex items-center gap-2 shadow-sm ${isActive('/dashboard')
-                                    ? 'bg-blue-600 text-white shadow-blue-600/20'
-                                    : 'bg-white text-slate-400 hover:text-slate-900'
-                                    }`}
+                                className={`px - 5 py - 2.5 rounded - xl transition - all text - sm font - semibold flex items - center gap - 2 shadow - sm ${
+    isActive('/dashboard')
+    ? 'bg-blue-600 text-white shadow-blue-600/20'
+    : 'bg-white text-slate-400 hover:text-slate-900'
+} `}
                             >
                                 <Layout size={16} />
                                 <span>Security Dashboard</span>
@@ -76,8 +91,9 @@ const Navbar = () => {
                 <div className="flex items-center gap-5">
                     <div className="hidden sm:flex flex-col items-end">
                         <span className="text-sm font-bold text-slate-900">{user?.username}</span>
-                        <span className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest ${user?.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-blue-50 text-blue-600'
-                            }`}>
+                        <span className={`text - [9px] font - black px - 2 py - 0.5 rounded - full uppercase tracking - widest ${
+    user?.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-blue-50 text-blue-600'
+} `}>
                             {user?.role} Access
                         </span>
                     </div>
@@ -91,8 +107,9 @@ const Navbar = () => {
                     </button>
                 </div>
             </div>
-        </nav>
+        </nav >
     );
 };
 
 export default Navbar;
+```

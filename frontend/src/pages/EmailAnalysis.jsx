@@ -21,6 +21,18 @@ const EmailAnalysis = () => {
         try {
             const data = await analyzeEmail(emailText);
             setResult(data);
+
+            // Save to Local History
+            const newEntry = {
+                id: Date.now(),
+                type: 'email',
+                content: `Email Snippet: ${emailText.substring(0, 50)}...`,
+                result: data.prediction,
+                risk_score: data.risk_score,
+                timestamp: new Date().toISOString()
+            };
+            const existingHistory = JSON.parse(localStorage.getItem('scanHistory') || '[]');
+            localStorage.setItem('scanHistory', JSON.stringify([newEntry, ...existingHistory]));
         } catch (err) {
             setError('Could not analyze the email. Please try again in a moment.');
             console.error(err);
